@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Weber Connect integration, created from the Gladys JavaScript template.
+- Weber Connect integration: Weber barbecues and probe thermometers read from the Weber cloud (ambient temperature, battery, up to four probes with their target).
+- Scene triggers `target_reached` and `device_offline`, scene actions `refresh_devices` and `get_probe_temperature`, and the `grill_status` dashboard widget.
+- Configuration: account email and password, API URL (Weber publishes no documented API, so the URL is a setting) and refresh interval; a "Test the connection" button.
+- Documentation and manifest texts in English, French, German and Spanish; cover image.
+
+### Changed
+
+- Cloud transport only. SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The template demo code (weather station, plug, light, camera, motion sensor and their manifest entries, tests and docs).
 
 [Unreleased]: https://github.com/gboulvin/gladys-weber-connect/commits/main

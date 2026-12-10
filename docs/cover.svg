@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1f2326"/>
+  <rect y="400" width="800" height="134" fill="#15181a"/>
+  <!-- kettle grill -->
+  <circle cx="400" cy="170" r="105" fill="#2b2f33" stroke="#e53935" stroke-width="10"/>
+  <path d="M295 170 A105 105 0 0 1 505 170 Z" fill="#e53935"/>
+  <rect x="385" y="52" width="30" height="16" rx="6" fill="#9aa0a6"/>
+  <circle cx="400" cy="170" r="14" fill="#1f2326"/>
+  <!-- probe -->
+  <rect x="428" y="165" width="130" height="10" rx="5" fill="#cfd3d7" transform="rotate(-25 428 170)"/>
+  <circle cx="560" cy="118" r="12" fill="#ffb300"/>
+  <!-- legs -->
+  <path d="M330 262 L300 380 M470 262 L500 380" stroke="#9aa0a6" stroke-width="10" stroke-linecap="round"/>
+  <text x="400" y="445" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Weber Connect</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#ffb300">Gladys Assistant</text>
+</svg>
