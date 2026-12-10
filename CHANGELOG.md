@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Weber Connect integration: Weber barbecues and probe thermometers read from the Weber cloud (ambient temperature, battery, up to four probes with their target).
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo code (weather station, plug, light, camera, motion sensor and their manifest entries, tests and docs).
 
-[Unreleased]: https://github.com/gboulvin/gladys-weber-connect/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-weber-connect/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-weber-connect/releases/tag/v1.1.0
