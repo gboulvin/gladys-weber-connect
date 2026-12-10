@@ -3,177 +3,437 @@
   "type": "device",
   "name": "Weber Connect",
   "description": {
-    "en": "Sondes et barbecues Weber",
-    "fr": "Intégration Weber Connect pour Gladys Assistant.",
-    "de": "Weber Connect-Integration für Gladys Assistant.",
-    "es": "Integración de Weber Connect para Gladys Assistant."
+    "en": "Weber barbecue and probe thermometers: temperatures, battery and alerts",
+    "fr": "Sondes et barbecues Weber : températures, batterie et alertes dans Gladys",
+    "de": "Weber-Grills und Fleischthermometer: Temperaturen, Akku und Warnungen",
+    "es": "Barbacoas y sondas Weber: temperaturas, batería y alertas en Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-weber-connect:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-weber-connect/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Weber account",
+        "fr": "Compte Weber",
+        "de": "Weber-Konto",
+        "es": "Cuenta Weber"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of your Weber Connect app. The integration reads your devices from the Weber cloud: an internet connection is required.",
+        "fr": "Connectez-vous avec le compte de votre application Weber Connect. L'intégration lit vos appareils dans le cloud Weber : une connexion internet est nécessaire.",
+        "de": "Melden Sie sich mit dem Konto Ihrer Weber-Connect-App an. Die Integration liest Ihre Geräte aus der Weber-Cloud: Eine Internetverbindung ist nötig.",
+        "es": "Inicie sesión con la cuenta de su aplicación Weber Connect. La integración lee sus dispositivos desde la nube de Weber: se necesita conexión a internet."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "API URL",
+        "fr": "URL de l'API",
+        "de": "API-URL",
+        "es": "URL de la API"
+      },
+      "description": {
+        "en": "Base address (https) of the Weber cloud API your account uses.",
+        "fr": "Adresse de base (https) de l'API du cloud Weber utilisée par votre compte.",
+        "de": "Basisadresse (https) der Weber-Cloud-API, die Ihr Konto verwendet.",
+        "es": "Dirección base (https) de la API de la nube de Weber que usa su cuenta."
+      },
+      "placeholder": {
+        "en": "https://api.example.com",
+        "fr": "https://api.exemple.com",
+        "de": "https://api.beispiel.de",
+        "es": "https://api.ejemplo.com"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Weber cloud is read, in seconds (30 minimum).",
+        "fr": "Fréquence de lecture du cloud Weber, en secondes (30 minimum).",
+        "de": "Wie oft die Weber-Cloud gelesen wird, in Sekunden (mindestens 30).",
+        "es": "Frecuencia de lectura de la nube de Weber, en segundos (mínimo 30)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 60,
+      "min": 30,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "target_reached",
+      "label": {
+        "en": "Target temperature reached",
+        "fr": "Température cible atteinte",
+        "de": "Zieltemperatur erreicht",
+        "es": "Temperatura objetivo alcanzada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A probe reached its target temperature (the food is ready).",
+        "fr": "Une sonde a atteint sa température cible (c'est cuit).",
+        "de": "Ein Fühler hat seine Zieltemperatur erreicht (das Essen ist fertig).",
+        "es": "Una sonda alcanzó su temperatura objetivo (la comida está lista)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
+          "key": "probe",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Probe",
+            "fr": "Sonde",
+            "de": "Fühler",
+            "es": "Sonda"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "1",
+              "label": {
+                "en": "Probe 1",
+                "fr": "Sonde 1",
+                "de": "Fühler 1",
+                "es": "Sonda 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Probe 2",
+                "fr": "Sonde 2",
+                "de": "Fühler 2",
+                "es": "Sonda 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Probe 3",
+                "fr": "Sonde 3",
+                "de": "Fühler 3",
+                "es": "Sonda 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Probe 4",
+                "fr": "Sonde 4",
+                "de": "Fühler 4",
+                "es": "Sonda 4"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "probe",
+          "type": "string",
+          "label": {
+            "en": "Probe",
+            "fr": "Sonde",
+            "de": "Fühler",
+            "es": "Sonda"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Target (°C)",
+            "fr": "Cible (°C)",
+            "de": "Ziel (°C)",
+            "es": "Objetivo (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_offline",
+      "label": {
+        "en": "Device offline",
+        "fr": "Appareil hors ligne",
+        "de": "Gerät offline",
+        "es": "Dispositivo sin conexión"
+      },
+      "description": {
+        "en": "A Weber device lost its connection to the cloud.",
+        "fr": "Un appareil Weber a perdu sa connexion au cloud.",
+        "de": "Ein Weber-Gerät hat die Verbindung zur Cloud verloren.",
+        "es": "Un dispositivo Weber perdió su conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh the Weber devices",
+        "fr": "Actualiser les appareils Weber",
+        "de": "Weber-Geräte aktualisieren",
+        "es": "Actualizar los dispositivos Weber"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the Weber cloud now instead of waiting for the next refresh.",
+        "fr": "Lit le cloud Weber maintenant, sans attendre la prochaine actualisation.",
+        "de": "Liest die Weber-Cloud sofort, ohne die nächste Aktualisierung abzuwarten.",
+        "es": "Lee la nube de Weber ahora, sin esperar a la próxima actualización."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "device_count",
+          "type": "number",
+          "label": {
+            "en": "Devices found",
+            "fr": "Appareils trouvés",
+            "de": "Gefundene Geräte",
+            "es": "Dispositivos encontrados"
+          }
+        },
+        {
+          "key": "offline_count",
+          "type": "number",
+          "label": {
+            "en": "Devices offline",
+            "fr": "Appareils hors ligne",
+            "de": "Geräte offline",
+            "es": "Dispositivos sin conexión"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_probe_temperature",
+      "label": {
+        "en": "Read a probe",
+        "fr": "Lire une sonde",
+        "de": "Fühler auslesen",
+        "es": "Leer una sonda"
+      },
+      "description": {
+        "en": "Read the temperature and the target of a probe.",
+        "fr": "Lit la température et la cible d'une sonde.",
+        "de": "Liest Temperatur und Ziel eines Fühlers.",
+        "es": "Lee la temperatura y el objetivo de una sonda."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
+        },
+        {
+          "key": "probe",
+          "type": "select",
+          "label": {
+            "en": "Probe",
+            "fr": "Sonde",
+            "de": "Fühler",
+            "es": "Sonda"
+          },
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "Probe 1",
+                "fr": "Sonde 1",
+                "de": "Fühler 1",
+                "es": "Sonda 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Probe 2",
+                "fr": "Sonde 2",
+                "de": "Fühler 2",
+                "es": "Sonda 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Probe 3",
+                "fr": "Sonde 3",
+                "de": "Fühler 3",
+                "es": "Sonda 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Probe 4",
+                "fr": "Sonde 4",
+                "de": "Fühler 4",
+                "es": "Sonda 4"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Target (°C), 0 if none",
+            "fr": "Cible (°C), 0 si aucune",
+            "de": "Ziel (°C), 0 wenn keins",
+            "es": "Objetivo (°C), 0 si no hay"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "grill_status",
+      "label": {
+        "en": "Weber devices",
+        "fr": "Appareils Weber",
+        "de": "Weber-Geräte",
+        "es": "Dispositivos Weber"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Probe temperatures and connection state of your Weber devices.",
+        "fr": "Températures des sondes et état de connexion de vos appareils Weber.",
+        "de": "Fühlertemperaturen und Verbindungsstatus Ihrer Weber-Geräte.",
+        "es": "Temperaturas de las sondas y estado de conexión de sus dispositivos Weber."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }
